@@ -26,11 +26,11 @@ cmake -G Ninja -S . -B build && cmake --build build && ctest --test-dir build -j
 
 ## Use it
 
-With CMake, take a release and link `device_kit`. `device_kit_psa` adds the encryption, and `device_kit_testing` the simulated parts.
+Take one commit by its full number, so the code can't change under a project. With CMake, link `device_kit`. `device_kit_psa` adds the encryption, and `device_kit_testing` the simulated parts.
 
 ```cmake
 FetchContent_Declare(device_kit
-  URL https://github.com/VMIGERJO/device-kit/archive/refs/tags/v0.1.0.tar.gz
+  URL https://github.com/VMIGERJO/device-kit/archive/<commit>.tar.gz
   URL_HASH SHA256=<hash of that file>)
 FetchContent_MakeAvailable(device_kit)
 ```
@@ -41,7 +41,5 @@ With ESP-IDF, add it to the `idf_component.yml` of the component that uses it, a
 dependencies:
   device-kit:
     git: https://github.com/VMIGERJO/device-kit.git
-    version: v0.1.0
+    version: <commit>
 ```
-
-Never move a tag: the projects check the hash of the file.
