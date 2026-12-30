@@ -1,0 +1,4 @@
+version: 0.1.0
+description: Storage, radio and encryption code that my embedded projects share
+url: https://github.com/VMIGERJO/device-kit
+license: MIT
